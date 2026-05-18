@@ -1,0 +1,62 @@
+{
+  "name": "Python Dev Environment",
+
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  "remoteUser": "vscode",
+
+  "workspaceFolder": "/workspace",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.analysis.typeCheckingMode": "basic",
+
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.ruff": "always"
+        },
+
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "mhutchie.git-graph",
+        "eamodio.gitlens"
+      ]
+    }
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  # 🔥 INSTALACIÓN ROBUSTA DE DEPENDENCIAS
+  "postCreateCommand": "bash -c 'if [ -f requirements.txt ]; then pip install --user -r requirements.txt; else echo \"No requirements.txt\"; fi'",
+
+  # 🔒 FIX permisos + git
+  "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+
+  # 📦 Montaje estable del workspace
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+
+  # ⚙️ Mejora rendimiento en Linux/WSL
+  "runArgs": [
+    "--init"
+  ],
+
+  # 🧠 Variables de entorno útiles
+  "containerEnv": {
+    "PYTHONPATH": "/workspace",
+    "PIP_USER": "1"
+  }
+}
